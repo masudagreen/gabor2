@@ -1,0 +1,106 @@
+.gq-mem-region {
+  margin: var(--space-3) var(--space-3) var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-gabor-field);
+  border-top: 1px solid var(--gabor-field-border);
+  border-bottom: 1px solid var(--gabor-field-border);
+  border-radius: var(--radius-md);
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gq-mem {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  transition: opacity var(--motion-base);
+}
+.gq-mem--disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.gq-mem__card {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 800px;
+  cursor: pointer;
+  outline: none;
+}
+.gq-mem__card--disabled {
+  cursor: default;
+}
+.gq-mem__card:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.gq-mem__card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--motion-base);
+}
+.gq-mem__card--up .gq-mem__card__inner {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gq-mem__card__inner {
+    transition: none;
+  }
+}
+
+.gq-mem__card__back,
+.gq-mem__card__front {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--card-border);
+  background: var(--bg-surface-2);
+  box-sizing: border-box;
+}
+.gq-mem__card__front {
+  transform: rotateY(180deg);
+  background: var(--bg-gabor-field);
+}
+.gq-mem__card__back-mark {
+  font-size: 22px;
+  color: var(--text-muted);
+}
+
+.gq-mem__card__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gq-mem__card--matched .gq-mem__card__inner {
+  opacity: 0.45;
+}
+.gq-mem__card--matched .gq-mem__card__front {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent) inset;
+}
+
+.gq-mem__card--mismatch .gq-mem__card__front {
+  animation: gq-mem-shake 220ms ease-in-out;
+  box-shadow: 0 0 0 2px var(--danger) inset;
+}
+@keyframes gq-mem-shake {
+  0%, 100% { transform: rotateY(180deg) translateX(0); }
+  25% { transform: rotateY(180deg) translateX(-3px); }
+  75% { transform: rotateY(180deg) translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gq-mem__card--mismatch .gq-mem__card__front {
+    animation: none;
+  }
+}

@@ -1,0 +1,65 @@
+.gq-odd-region {
+  margin: var(--space-3) var(--space-3) var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-gabor-field);
+  border-top: 1px solid var(--gabor-field-border);
+  border-bottom: 1px solid var(--gabor-field-border);
+  border-radius: var(--radius-md);
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gq-odd {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  transition: opacity var(--motion-base);
+}
+.gq-odd--disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.gq-odd__patch {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--card-border);
+  background: var(--bg-gabor-field);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.gq-odd__patch:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+.gq-odd__patch--disabled {
+  cursor: default;
+}
+
+.gq-odd__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gq-odd__patch--flash {
+  animation: gq-odd-flash 220ms ease-out;
+}
+@keyframes gq-odd-flash {
+  0% { box-shadow: 0 0 0 0 var(--danger) inset; }
+  40% { box-shadow: 0 0 0 3px var(--danger) inset; }
+  100% { box-shadow: 0 0 0 0 transparent inset; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gq-odd__patch--flash {
+    animation: none;
+    box-shadow: 0 0 0 3px var(--danger) inset;
+    transition: box-shadow 220ms ease-out;
+  }
+}

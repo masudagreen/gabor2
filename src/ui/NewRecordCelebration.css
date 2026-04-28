@@ -1,0 +1,117 @@
+/* NewRecordCelebration — components.md §NewRecordCelebration (Sprint 9).
+ *
+ * Generalised version of the Sprint 4 BestScoreCelebration overlay.
+ * Same timing budget (1.2s show + 0.3s leave), same orb count (≤6),
+ * same ±32px max travel, same reduced-motion behaviour. Only the
+ * center icon and copy differ per variant — the JS picks the icon.
+ */
+
+.gq-nr-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.30);
+  pointer-events: none;
+  animation: gq-nr-celebration-scrim-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  .gq-nr-celebration {
+    background: rgba(255, 255, 255, 0.40);
+  }
+}
+
+.gq-nr-celebration.is-leaving {
+  animation: gq-nr-celebration-scrim-out 300ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes gq-nr-celebration-scrim-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gq-nr-celebration-scrim-out {
+  to { opacity: 0; }
+}
+
+.gq-nr-celebration__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  animation: gq-nr-celebration-card-in 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gq-nr-celebration.is-leaving .gq-nr-celebration__card {
+  animation: gq-nr-celebration-card-out 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes gq-nr-celebration-card-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gq-nr-celebration-card-out {
+  to { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+
+.gq-nr-celebration__ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  position: relative;
+}
+
+.gq-nr-celebration__icon {
+  width: 80px;
+  height: 80px;
+  color: var(--accent);
+}
+
+.gq-nr-celebration__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  line-height: 1.25;
+}
+
+.gq-nr-celebration__detail {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gq-nr-celebration__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: gq-nr-celebration-orb 1100ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes gq-nr-celebration-orb {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: var(--orb-end) scale(1.0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-nr-celebration,
+  .gq-nr-celebration__card,
+  .gq-nr-celebration__orb {
+    animation: none !important;
+    transition: none !important;
+  }
+  .gq-nr-celebration__orb { display: none !important; }
+}

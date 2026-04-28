@@ -1,0 +1,103 @@
+/* DifficultySelector — components.md §DifficultySelector. Sprint 2 暫定 UI. */
+
+.gq-difsel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.gq-difsel__title {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.gq-difsel__title::before,
+.gq-difsel__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.gq-difsel__group {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-1);
+  scrollbar-width: none;
+}
+.gq-difsel__group::-webkit-scrollbar {
+  display: none;
+}
+
+.gq-difsel__chip {
+  flex: 0 0 auto;
+  min-width: 60px;
+  height: 56px;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--info-soft);
+  color: var(--info);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  font-family: var(--font-sans);
+  transition:
+    transform var(--motion-fast),
+    background-color var(--motion-base),
+    color var(--motion-base);
+}
+
+.gq-difsel__chip:active {
+  transform: scale(0.97);
+}
+
+.gq-difsel__chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gq-difsel__chip.is-checked {
+  background: var(--info);
+  color: var(--fg-on-accent);
+  box-shadow: var(--elev-1);
+}
+
+.gq-difsel__label {
+  line-height: 1;
+}
+
+.gq-difsel__check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--info);
+  background: var(--fg-on-accent);
+}
+
+.gq-difsel__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  padding: 0 var(--space-1);
+}

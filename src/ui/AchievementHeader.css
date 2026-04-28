@@ -1,0 +1,95 @@
+/*
+ * AchievementHeader — components.md §AchievementHeader.
+ *
+ * Vertical stack: heading -> big counter -> progress bar + pct row.
+ * Sized so the counter is the visual anchor of the BadgesScreen.
+ */
+
+.gq-ah {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0;
+}
+
+.gq-ah__heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  line-height: 1.35;
+}
+
+.gq-ah__counter {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+/* active: numerator in --accent, denominator in --fg-secondary */
+.gq-ah--active .gq-ah__counter-num {
+  color: var(--accent);
+}
+.gq-ah--active .gq-ah__counter-denom {
+  color: var(--fg-secondary);
+  font-weight: 600;
+}
+
+/* empty: numerator also in --fg-secondary (don't celebrate "0") */
+.gq-ah--empty .gq-ah__counter-num {
+  color: var(--fg-secondary);
+}
+.gq-ah--empty .gq-ah__counter-denom {
+  color: var(--fg-secondary);
+  font-weight: 600;
+}
+
+/* complete: both numerator and denominator in --accent (proud) */
+.gq-ah--complete .gq-ah__counter-num {
+  color: var(--accent);
+}
+.gq-ah--complete .gq-ah__counter-denom {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.gq-ah__bar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Override ProgressBar height for AchievementHeader — 8px vs the 3px
+ * timer-bar default. The pill radius gives it a soft, "achievement"
+ * feel rather than the squared timer-bar look. */
+.gq-ah__bar {
+  flex: 1;
+}
+.gq-ah__bar .gq-progress {
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+.gq-ah__bar .gq-progress__bar {
+  border-radius: var(--radius-pill);
+}
+
+.gq-ah__pct {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+  text-align: right;
+}
+
+.gq-ah--active .gq-ah__pct,
+.gq-ah--empty .gq-ah__pct {
+  color: var(--fg-secondary);
+}
+.gq-ah--complete .gq-ah__pct {
+  color: var(--accent);
+}

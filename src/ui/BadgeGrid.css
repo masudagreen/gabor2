@@ -1,0 +1,27 @@
+/*
+ * BadgeGrid — components.md §BadgeGrid.
+ *
+ * 3 columns, equal width. align-items: start so each card holds its own
+ * height (sub text rows differ between cards). Gap shrinks at 360px.
+ */
+
+.gq-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+/* Each direct child needs role="listitem" if we want SR semantics; we
+ * leave that to the caller (BadgesScreen wraps each BadgeCard in a wrapper
+ * <div role="listitem">). But default to listitem on direct children
+ * anyway so callers that forget still get correct semantics. */
+.gq-badge-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .gq-badge-grid {
+    gap: var(--space-2);
+  }
+}

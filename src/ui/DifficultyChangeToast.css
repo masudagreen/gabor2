@@ -1,0 +1,124 @@
+/* DifficultyChangeToast — components.md §DifficultyChangeToast.
+ * Single-row layout [leading | body | delta] that stays on one visual line
+ * even at 375px width (Sprint 2 evaluation requirement). */
+
+.gq-dctoast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-4));
+  transform: translateX(-50%) translateY(12px);
+  width: calc(100vw - var(--space-4) * 2);
+  max-width: 360px;
+  min-height: 52px;
+  padding: 8px 12px 8px 14px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-primary);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+  transition:
+    opacity var(--motion-base),
+    transform var(--motion-base);
+}
+
+.gq-dctoast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Variant left band */
+.gq-dctoast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+}
+.gq-dctoast--up::before {
+  background: var(--success);
+}
+.gq-dctoast--down::before {
+  background: var(--warning);
+}
+.gq-dctoast--keep::before {
+  background: var(--info);
+}
+
+.gq-dctoast__leading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.gq-dctoast__arrow {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-on-accent);
+  flex-shrink: 0;
+}
+.gq-dctoast--up .gq-dctoast__arrow {
+  background: var(--success);
+}
+.gq-dctoast--down .gq-dctoast__arrow {
+  background: var(--warning);
+}
+.gq-dctoast--keep .gq-dctoast__arrow {
+  background: var(--info);
+}
+
+.gq-dctoast__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gq-dctoast__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gq-dctoast__sub {
+  font-size: 11px;
+  color: var(--fg-secondary);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gq-dctoast__delta {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+  margin-left: 4px;
+  padding: 2px 6px;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}

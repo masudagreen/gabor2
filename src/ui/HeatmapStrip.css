@@ -1,0 +1,170 @@
+/*
+ * HeatmapStrip — 7 weeks × 7 weekdays grid.
+ *
+ * Local custom properties (--heat-N) define the 5 fill steps; their values
+ * follow components.md §HeatmapStrip and switch in light mode below. We
+ * keep them scoped to .gq-heat so the rest of the UI is unaffected.
+ *
+ * The weekday label column shares the same 7-row grid as the body so that
+ * each label aligns with its row (a regression mode noted in
+ * components.md when the label column uses fixed pixel rows).
+ */
+
+.gq-heat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+
+  /* Heatmap fill ramp. 4-step accent transparency, switching by theme. */
+  --heat-0: var(--bg-surface-2);
+  --heat-1: rgba(123, 200, 192, 0.30);
+  --heat-2: rgba(123, 200, 192, 0.55);
+  --heat-3: rgba(123, 200, 192, 0.80);
+  --heat-4: var(--accent);
+}
+
+@media (prefers-color-scheme: light) {
+  .gq-heat {
+    --heat-1: rgba(61, 155, 146, 0.20);
+    --heat-2: rgba(61, 155, 146, 0.40);
+    --heat-3: rgba(61, 155, 146, 0.65);
+  }
+}
+
+.gq-heat__title {
+  margin: 0 0 var(--space-3);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  line-height: 1.35;
+}
+
+.gq-heat__wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.gq-heat__weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  flex: 0 0 14px;
+  text-align: right;
+}
+
+.gq-heat__weekday {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  line-height: 1;
+}
+
+.gq-heat__weekday--hidden {
+  visibility: hidden;
+}
+
+.gq-heat__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  flex: 1;
+  aspect-ratio: 7 / 7;
+  max-width: 320px;
+}
+
+.gq-heat__cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  background: var(--heat-0);
+  position: relative;
+  /* Fade in left → right (16ms per cell). The `--cell-index` CSS var is
+   * set inline by the React component. */
+  opacity: 0;
+  animation: gq-heat-fade-in 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation-delay: calc(var(--cell-index, 0) * 16ms);
+}
+
+@keyframes gq-heat-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gq-heat__cell--h0 {
+  background: var(--heat-0);
+}
+.gq-heat__cell--h1 {
+  background: var(--heat-1);
+}
+.gq-heat__cell--h2 {
+  background: var(--heat-2);
+}
+.gq-heat__cell--h3 {
+  background: var(--heat-3);
+}
+.gq-heat__cell--h4 {
+  background: var(--heat-4);
+}
+
+.gq-heat__cell--future {
+  background: transparent;
+  border: 1px dashed var(--border-subtle);
+}
+
+.gq-heat__cell--today {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.gq-heat__legend {
+  margin-top: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+  justify-content: flex-end;
+}
+
+.gq-heat__legend-cells {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.gq-heat__legend-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--heat-0);
+}
+
+.gq-heat__legend-text {
+  line-height: 1;
+}
+
+@media (max-width: 360px) {
+  .gq-heat__grid {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-heat__cell {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

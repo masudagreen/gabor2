@@ -1,0 +1,100 @@
+/*
+ * StatBigTile (lg) — Sprint 7.
+ *
+ * The DOM order is icon → label → value. We rely on flex column + space-
+ * between to place icon at the top, value at the bottom, and label in the
+ * middle. The label has an explicit min-height so a single short string
+ * doesn't collapse vertical rhythm (a regression mode noted in
+ * components.md §StatBigTile).
+ *
+ * Each child is `flex: 0 0 auto` to prevent space-between from being applied
+ * to a single-stretching child.
+ */
+
+.gq-statbig {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gq-statbig__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.gq-statbig__icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.gq-statbig--empty .gq-statbig__icon {
+  background: var(--bg-surface-2);
+  color: var(--fg-secondary);
+}
+
+.gq-statbig__label {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.4;
+  /* Explicit min-height: 1 line of caption. Prevents the column from
+   * collapsing the label band when its text is short, which would push the
+   * value up out of alignment with siblings. */
+  min-height: calc(12px * 1.4);
+  flex: 0 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gq-statbig__val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.gq-statbig__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  line-height: 1;
+}
+
+.gq-statbig__num--empty {
+  color: var(--fg-secondary);
+}
+
+.gq-statbig__unit {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+
+/* 360px clamp: tighten padding and shrink number so 3-column row never
+ * overflows even at 360px width per components.md §StatBigTile. */
+@media (max-width: 360px) {
+  .gq-statbig {
+    padding: var(--space-3);
+  }
+  .gq-statbig__num {
+    font-size: 28px;
+  }
+}

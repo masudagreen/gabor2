@@ -1,0 +1,45 @@
+.gq-training {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* allow the gabor region to flex without overflow */
+}
+
+/*
+ * Sprint 11 — slot wrapper that hosts TargetPreview during play and
+ * MicroContentInline during round transitions. Same outer geometry as
+ * TargetPreview's own margin/height so the layout is unchanged when
+ * MicroContent is absent (Sprint 1〜10 behaviour preserved).
+ */
+.gq-training__slot {
+  position: relative;
+  height: 80px;
+  margin: var(--space-3) var(--space-4) 0;
+}
+
+/* When the slot hosts the live TargetPreview, that component already
+   contributes its own margin/height; we strip the wrapper margin so we
+   don't double up. We instead apply the geometry to the wrapper and
+   neutralise the child component's margins via :first-child selectors. */
+.gq-training__slot > .gq-target {
+  margin: 0;
+  height: 100%;
+}
+
+/* MicroContentInline already declares position:absolute / inset:0,
+   so the wrapper's relative positioning lets it fill the same 80px box. */
+
+/* Sprint 12: simple textual hint shown in the slot for modes B / C
+   (where TargetPreview / MicroContentInline don't apply). Centred
+   vertically, single-line, body-2 typography. */
+.gq-training__hint {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  padding: 0 var(--space-2);
+}

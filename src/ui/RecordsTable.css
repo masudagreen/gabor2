@@ -1,0 +1,45 @@
+/* RecordsTable — components.md §RecordsTable (Sprint 9). */
+
+.gq-records-table {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.gq-records-table__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.gq-records-table__level {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  line-height: 1.4;
+}
+
+.gq-records-table__label {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.4;
+}
+
+.gq-records-table__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.gq-records-table__foot {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.4;
+  margin: 0;
+}

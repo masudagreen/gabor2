@@ -1,0 +1,58 @@
+/* Sprint 16 — AdSkipButton
+ * Skip CTA on AdScreen playing. Inherits the secondary-button visual
+ * language but adds an opacity transition for the locked → enabled
+ * fade (200ms).
+ */
+.gq-ad-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: min(360px, calc(100vw - 32px));
+  height: 56px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  /* opacity handles the locked → enabled fade per sprint-16 §5.5
+   * (200ms, no movement, single element). */
+  transition: background-color var(--motion-fast),
+              transform var(--motion-fast),
+              opacity var(--motion-base);
+  box-sizing: border-box;
+}
+
+.gq-ad-skip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gq-ad-skip--enabled:hover {
+  background: var(--bg-surface-2);
+}
+.gq-ad-skip--enabled:active {
+  transform: scale(0.98);
+}
+
+.gq-ad-skip--locked {
+  cursor: not-allowed;
+  color: var(--fg-disabled);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-ad-skip {
+    /* Suppress the opacity fade. The visible text changes immediately
+     * once enabled. sprint-16 §3.6. */
+    transition-duration: 0.01ms !important;
+  }
+  .gq-ad-skip--enabled:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,126 @@
+/*
+ * StreakDisplay — large "current streak" indicator on the home screen.
+ *
+ * components.md §StreakDisplay:
+ *   - bg --bg-surface, border-subtle 1px, radius-lg, no shadow (--elev-0)
+ *   - 48px circular icon badge (--accent on --accent-soft) for active /
+ *     milestone
+ *   - zero variant: icon bg --bg-surface-2, icon color --fg-secondary,
+ *     number color --fg-secondary; same shape so the layout is stable.
+ *   - milestone variant (Sprint 8): same as active + a small pill on the
+ *     right with --accent-soft bg / --accent text + sparkle icon.
+ *   - the flame icon is decorative; meaning lives in the aria-label and
+ *     subtitle text (color-blind safety).
+ */
+
+.gq-streak {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  /* explicit elev-0 (no shadow) for self-documentation */
+  box-shadow: var(--elev-0);
+}
+
+.gq-streak__icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-circle);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gq-streak__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.gq-streak--zero .gq-streak__icon {
+  background: var(--bg-surface-2);
+  color: var(--fg-secondary);
+}
+
+.gq-streak__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gq-streak__num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.gq-streak__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  /* spec: --text-display (40px / 700). Slightly tighter on a card to keep
+   * the streak under the hero in vertical balance, per home-active mockup. */
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+.gq-streak--zero .gq-streak__num {
+  color: var(--fg-secondary);
+}
+
+.gq-streak__unit {
+  font-size: 14px;
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+
+.gq-streak__sub {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.4;
+}
+
+/* Sprint 8: milestone badge pill — matches sprint-8 mockup home-streak-30 */
+.gq-streak__badge {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.gq-streak__badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+@media (max-width: 360px) {
+  .gq-streak__num {
+    font-size: 30px;
+  }
+  /* On very narrow screens, keep the badge readable but allow it to wrap
+   * under the body if necessary — flex-wrap on the parent. */
+  .gq-streak {
+    flex-wrap: wrap;
+  }
+  .gq-streak__badge {
+    margin-top: 2px;
+  }
+}

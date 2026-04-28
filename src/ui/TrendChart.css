@@ -1,0 +1,121 @@
+/*
+ * TrendChart — inline SVG line chart with a 2-tab toggle.
+ * Sized 200px tall to fit the progress dashboard card.
+ */
+
+.gq-trend {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.gq-trend__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  gap: var(--space-2);
+}
+
+.gq-trend__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  line-height: 1.35;
+}
+
+.gq-trend__tabs {
+  display: inline-flex;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  gap: 0;
+}
+
+.gq-trend__tab {
+  background: transparent;
+  color: var(--fg-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background var(--motion-base),
+    color var(--motion-base);
+}
+
+.gq-trend__tab[aria-selected='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gq-trend__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gq-trend__panel {
+  position: relative;
+}
+
+.gq-trend__chart {
+  width: 100%;
+  height: 200px;
+  display: block;
+}
+
+.gq-trend__grid {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  fill: none;
+}
+
+.gq-trend__line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--motion-base);
+}
+
+.gq-trend__point {
+  fill: var(--accent);
+}
+
+.gq-trend__axis-label {
+  font-size: 10px;
+  fill: var(--fg-secondary);
+  font-family: var(--font-mono);
+}
+
+.gq-trend__empty {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg-secondary);
+  padding: 0 var(--space-4);
+  line-height: 1.6;
+}
+
+.gq-trend__hint {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-trend__line,
+  .gq-trend__tab {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,136 @@
+/*
+ * HomeHeroCTA — the home screen's primary card. Components.md §HomeHeroCTA
+ * lays out the boundaries (--bg-surface, border-subtle 1px, --radius-lg,
+ * --elev-1, internal padding --space-5, gap --space-4 between blocks).
+ *
+ * Layout note: the gap between the title and the CTA is also --space-4 by
+ * the simple flex column gap; the title block uses its own --space-2 gap
+ * between the h2 and the lede line so they read as one block.
+ */
+
+.gq-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--elev-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gq-hero__status {
+  align-self: flex-start;
+}
+
+.gq-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gq-hero__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+.gq-hero__sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-secondary);
+}
+
+/* Slightly tighter padding on narrow viewports — keeps the same vertical
+ * rhythm without the card hugging the screen edges. */
+@media (max-width: 360px) {
+  .gq-hero {
+    padding: var(--space-4);
+  }
+}
+
+/* ============== Sprint 14: from-reminder decoration ==============
+ * Overlay layer applied on top of the existing fresh / untrained-today /
+ * completed-today variants (screens.md §4.2). Limited to:
+ *  - "リマインダーから来ました" chip above the status chip
+ *  - 1-shot 800ms pulse ring around the CTA Button
+ *  - MicroNote inside the text block
+ *  - reduced-motion fallback: pulse becomes static (no animation)
+ */
+
+.gq-hero__reminder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.gq-hero__reminder-chip-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.gq-hero__reminder-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg-secondary);
+}
+
+.gq-hero__cta-wrap {
+  position: relative;
+  display: flex;
+}
+
+.gq-hero__cta-wrap > .gq-btn {
+  width: 100%;
+}
+
+/* The pulse ring is positioned absolutely behind the CTA Button. It plays
+ * once for ~800ms (system.md §5.5: total animation budget). */
+.gq-hero__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  animation: gq-hero-pulse 800ms ease-out 1;
+}
+
+@keyframes gq-hero-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-hero__pulse {
+    /* Stop the pulse entirely; chip + MicroNote remain visible. */
+    animation: none;
+    opacity: 0;
+    display: none;
+  }
+}

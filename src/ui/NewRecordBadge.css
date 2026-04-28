@@ -1,0 +1,134 @@
+/* NewRecordBadge — components.md §NewRecordBadge (Sprint 9).
+ *
+ * Single pill. Layout-wise it fits in two contexts:
+ *   1. Solo overlay inside ScoreHero (Sprint 4 default, retained for
+ *      single-indicator updates) — width hugs content.
+ *   2. Stretched row item inside `.gq-nr-row` (2-3 badges, Sprint 9
+ *      v2 regulation) — width is parent-stretched, slightly larger
+ *      padding / text size for the "celebration row" look.
+ */
+
+.gq-nr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  /* Solo (single-overlay) animation: tiny pop + icon spin. */
+  animation: gq-nr-badge-pop 200ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: right top;
+}
+
+.gq-nr-badge__label {
+  /* Allow the row variant to gracefully shorten if needed; the solo
+   * variant always fits because of `white-space: nowrap` above. */
+  display: inline-block;
+}
+
+.gq-nr-badge__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  /* §NewRecordBadge §サイズと状態: 1 rotation in --motion-slow (320ms). */
+  animation: gq-nr-badge-spin 320ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: 50% 50%;
+}
+
+@keyframes gq-nr-badge-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gq-nr-badge-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Static presentation (used when the parent row drives the cascade or
+ * the user prefers reduced motion). */
+.gq-nr-badge--static,
+.gq-nr-badge--static .gq-nr-badge__icon {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-nr-badge,
+  .gq-nr-badge__icon {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ===== Independent row variant (2-3 badges) =====
+ *
+ * Per components.md §NewRecordBadge §配置: when 2 or more badges are
+ * surfaced simultaneously they are placed in `.gq-nr-row` (an
+ * independent block that lives in the .stack BELOW ScoreHero, so the
+ * score number can never be obscured). Each child pill is stretched to
+ * the row's width and its text/padding are slightly larger to communicate
+ * the elevated importance of "multiple records at once".
+ */
+
+.gq-nr-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.gq-nr-row .gq-nr-badge {
+  /* Stretch in the cross-axis of the column flex parent → fills row. */
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  justify-content: center;
+  padding: 6px var(--space-4);
+  font-size: 13px;
+  line-height: 1.2;
+  /* Cascade-in: each child slides up with a staggered delay. The pop
+   * animation defined on .gq-nr-badge above is replaced here so the
+   * sequence reads as a coordinated burst. */
+  animation: gq-nr-row-in 320ms cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+.gq-nr-row .gq-nr-badge:nth-child(1) { animation-delay: 0ms; }
+.gq-nr-row .gq-nr-badge:nth-child(2) { animation-delay: 60ms; }
+.gq-nr-row .gq-nr-badge:nth-child(3) { animation-delay: 120ms; }
+
+@keyframes gq-nr-row-in {
+  0% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-nr-row .gq-nr-badge {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

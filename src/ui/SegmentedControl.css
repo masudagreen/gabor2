@@ -1,0 +1,58 @@
+/* Sprint 13 SegmentedControl — components.md §9.3 / screens.md §3.3.1 / §3.5.
+ *
+ * 全体は `--bg-surface-2` 背景の pill。各セグメントは flex:1 で等幅。
+ * 選択中は `--accent-soft` 背景 + `--accent` 文字 + 1px `--accent` 縁取り。
+ * 360px 幅でも 3 セグメントが収まる：(360 − 32 − 4) / 3 ≈ 108px。
+ */
+
+.gq-seg {
+  display: flex;
+  width: 100%;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.gq-seg__seg {
+  flex: 1 1 0;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background var(--motion-base),
+    color var(--motion-base),
+    border-color var(--motion-base),
+    scale var(--motion-fast);
+}
+
+.gq-seg__seg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gq-seg__seg.is-checked {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.gq-seg__seg:active {
+  scale: 0.97;
+}
+
+.gq-seg__label {
+  white-space: nowrap;
+}

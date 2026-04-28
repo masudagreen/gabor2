@@ -1,0 +1,134 @@
+/* OnboardingScreen layout: full-height vertical flex with the slide
+   filling the available space and the OnboardingFooter sticking to the
+   bottom. The component lives inside `.app-frame` (max-width 480px) so
+   the layout caps to a phone-shaped column on desktop while remaining
+   fluid on phones. */
+
+.gq-onb {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 100dvh;
+  background: var(--bg-app);
+  color: var(--fg-primary);
+}
+
+.gq-onb__slide-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  /* Re-mounting via key={fadeKey} replays this animation on every
+     step change. opacity-only — NO horizontal slide (system.md §5.4). */
+  animation: gq-onb-fade-in var(--motion-base) both;
+}
+
+@keyframes gq-onb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-onb__slide-wrap {
+    animation: none !important;
+  }
+}
+
+/* --- Step 1: Gabor preview --------------------------------------- */
+
+.gq-onb-gabor-preview {
+  width: 160px;
+  height: 160px;
+  background: var(--bg-gabor-field);
+  border: 1px solid var(--gabor-field-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gq-onb-gabor-preview__canvas {
+  display: block;
+  width: 160px;
+  height: 160px;
+}
+
+/* --- Step 2 / 3: Number hero ------------------------------------- */
+
+.gq-onb-num-hero {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.gq-onb-num-hero__sub {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--fg-secondary);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* --- Step 3: distance illustration ------------------------------- */
+
+.gq-onb-distance-icon {
+  width: 200px;
+  height: 120px;
+  color: var(--fg-primary);
+  flex: 0 0 auto;
+}
+
+/* --- Step 4: disclaimer hero (alert icon in info-soft circle) --- */
+
+.gq-onb-disclaimer-hero {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-circle);
+  background: var(--info-soft);
+  color: var(--info);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.gq-onb-disclaimer-hero__icon {
+  width: 64px;
+  height: 64px;
+}
+
+/* --- 360px adjustments: make the layout breathe on small phones --- */
+@media (max-width: 360px) {
+  .gq-onb-gabor-preview,
+  .gq-onb-gabor-preview__canvas {
+    width: 144px;
+    height: 144px;
+  }
+  .gq-onb-distance-icon {
+    width: 180px;
+    height: 108px;
+  }
+  .gq-onb-disclaimer-hero {
+    width: 104px;
+    height: 104px;
+  }
+  .gq-onb-disclaimer-hero__icon {
+    width: 56px;
+    height: 56px;
+  }
+  .gq-onb-num-hero {
+    font-size: 36px;
+  }
+}

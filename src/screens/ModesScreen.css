@@ -1,0 +1,59 @@
+/* Sprint 12 — ModesScreen (sprint-12 screens.md §2). */
+
+.gq-modes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gq-modes__body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-4)
+    calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+}
+
+.gq-modes__banner {
+  width: 100%;
+  max-width: 420px;
+  margin: var(--space-3) auto 0;
+}
+
+.gq-modes__stack {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gq-modes__intro {
+  margin: var(--space-5) 0 0;
+}
+
+.gq-modes__heading {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+
+.gq-modes__sub {
+  margin: var(--space-2) 0 0;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  line-height: 1.5;
+}
+
+.gq-modes__footer {
+  margin: var(--space-4) 0 0;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-align: center;
+  line-height: 1.5;
+}

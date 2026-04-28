@@ -1,0 +1,67 @@
+/* StreakRow — components.md §StreakRow (Sprint 8).
+ *
+ * Inline 48px row on the Completed screen. Quieter than StreakDisplay so
+ * it doesn't compete with ScoreHero. The flame icon is small (20px) with
+ * no circular background — that distinction is intentional vs. the Home
+ * StreakDisplay which uses the larger badge framing.
+ */
+
+.gq-streak-row {
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gq-streak-row__icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-streak-row__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gq-streak-row__text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-primary);
+  line-height: 1.3;
+  /* Allow firstDay's suffix to wrap on small screens without breaking the
+   * 48px target; we don't pin a strict height. */
+  min-width: 0;
+}
+
+.gq-streak-row__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+.gq-streak-row__suffix {
+  color: var(--fg-secondary);
+  font-weight: 400;
+}
+
+@media (max-width: 360px) {
+  /* On very narrow screens, allow the firstDay suffix to wrap onto a
+   * second line rather than truncating. The container grows in height. */
+  .gq-streak-row {
+    align-items: flex-start;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+  .gq-streak-row__icon {
+    margin-top: 2px;
+  }
+}

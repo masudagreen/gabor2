@@ -1,0 +1,91 @@
+.gq-patch {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  background: var(--bg-gabor-field);
+  cursor: pointer;
+  /* Allow the cell to shrink below the canvas's intrinsic min-content size. */
+  min-width: 0;
+  /* No border to avoid disturbing the grating perception. */
+  border: 0;
+  outline: none;
+  transition: transform var(--motion-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gq-patch:active:not(.gq-patch--found):not(.gq-patch--static) {
+  transform: scale(0.97);
+}
+
+.gq-patch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.gq-patch__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+/* Found state: success ring outside the patch + 60% opacity + check badge */
+.gq-patch--found {
+  pointer-events: none;
+  cursor: default;
+}
+.gq-patch--found .gq-patch__canvas {
+  opacity: 0.6;
+}
+.gq-patch--found::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--success);
+  pointer-events: none;
+}
+
+.gq-patch__check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-circle);
+  background: var(--success);
+  color: var(--bg-app);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Incorrect-flash: red ring, 180ms fade out. */
+.gq-patch--flash::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--danger);
+  pointer-events: none;
+  animation: gq-patch-flash 180ms ease-out forwards;
+}
+
+@keyframes gq-patch-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Static (target-preview thumbnail): no hover/press affordance. */
+.gq-patch--static {
+  cursor: default;
+}
+.gq-patch--static:active {
+  transform: none;
+}

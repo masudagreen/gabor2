@@ -1,0 +1,58 @@
+/* Sprint 16 — AdResultStatusRow
+ * Single-row read-only card for SettingsScreen Section G. */
+.gq-ad-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+}
+
+.gq-ad-result-row__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.gq-ad-result-row__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-ad-result-row__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+
+.gq-ad-result-row__time {
+  flex: 0 0 auto;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gq-ad-result-row--completed .gq-ad-result-row__icon {
+  color: var(--success);
+}
+
+.gq-ad-result-row--failed .gq-ad-result-row__icon,
+.gq-ad-result-row--timeout .gq-ad-result-row__icon {
+  color: var(--warning);
+}
+
+.gq-ad-result-row--none .gq-ad-result-row__icon,
+.gq-ad-result-row--none .gq-ad-result-row__label {
+  color: var(--fg-secondary);
+}

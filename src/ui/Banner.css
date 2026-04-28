@@ -1,0 +1,118 @@
+/*
+ * Banner — non-modal status notification used at the top of a screen.
+ * See docs/design/components.md "Banner" + sprint-3/screens.md §6.
+ *
+ * The colour pair (background tint + left bar / icon) is driven entirely
+ * by the variant class. Reduced motion disables the slide-in.
+ */
+
+.gq-banner {
+  width: min(420px, 92vw);
+  align-self: center;
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  position: relative;
+  overflow: hidden;
+  animation: gq-banner-in var(--motion-base);
+}
+
+.gq-banner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: currentColor;
+}
+
+/* Variants set both the soft background and the accent colour
+ * (currentColor on ::before + .gq-banner__icon). */
+.gq-banner--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.gq-banner--info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+.gq-banner--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.gq-banner__icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  /* color is inherited from the variant on .gq-banner */
+}
+
+.gq-banner__body {
+  flex: 1;
+  min-width: 0;
+  /* Body text uses fg-primary regardless of variant — the soft tint
+   * already gives the visual cue. */
+  color: var(--fg-primary);
+}
+
+.gq-banner__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 4px 0;
+}
+
+.gq-banner__text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.gq-banner__close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-circle);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-secondary);
+  transition: background var(--motion-fast);
+}
+.gq-banner__close:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.gq-banner__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gq-banner__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes gq-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-banner {
+    animation: none;
+  }
+}

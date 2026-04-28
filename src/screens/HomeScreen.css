@@ -1,0 +1,86 @@
+/*
+ * HomeScreen layout — vertical stack matching the Sprint 5 mockups.
+ *
+ * - The container handles the safe-area insets so individual cards don't
+ *   need to know about them.
+ * - Width caps at 420px and centers; the .app-frame outer cap of 480px
+ *   from global.css still applies on tablets.
+ * - Stack gap is --space-4 between most blocks. The hero → streak gap is
+ *   tightened to --space-3 in the design ("一塊感を出す") via a special
+ *   selector, leaving everything else at --space-4.
+ */
+
+.gq-home {
+  width: min(420px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  /* Top: stays at --space-5 above the safe-area inset, so the banner / logo
+   * never sit under the iOS status bar.
+   * Bottom: same idea with safe-area-inset-bottom. */
+  padding: max(var(--space-5), env(safe-area-inset-top, 0px)) var(--space-4)
+    calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Banner sits flush at the very top of the stack — no horizontal margin
+ * because the Banner component already has its own. We give it a bit of
+ * top space below the safe-area inset. */
+.gq-home__banner {
+  /* The Banner component carries its own --space-4 margin; we cancel the
+   * .gq-home gap above it so we don't double-up. */
+  margin-bottom: calc(var(--space-4) * -1);
+}
+
+.gq-home__logo {
+  margin: 0 0 calc(-1 * var(--space-2)) var(--space-1);
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--fg-primary);
+}
+
+/* Tighten the hero → streak gap (design spec §3.2 "一塊感を出す"). The flex
+ * gap on the parent is --space-4; we shave --space-1 with negative margin
+ * on the streak element so visual weight clusters. */
+.gq-home > .gq-streak {
+  margin-top: calc(-1 * var(--space-1));
+}
+
+/* Two-column micro stats. */
+.gq-home__micro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* Sprint 10: 2×2 nav tile grid (was 3 columns in Sprint 5/7).
+ * components.md §HomeNavTile (Sprint 10 で 4 タイル化規約を追加).
+ *
+ * - 2 columns × 2 rows (mode / progress / achievements / settings).
+ * - Wider gap (--space-3) than Sprint 5 since each tile now has more
+ *   horizontal room — gap can grow without crowding.
+ * - 360px: gap shrinks to --space-2 to keep the tiles a usable size.
+ *
+ * The 4th tile ("実績") is added by HomeScreen.tsx and is `active`. */
+.gq-home__nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 360px) {
+  .gq-home__nav {
+    gap: var(--space-2);
+  }
+}
+
+.gq-home__footer {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--fg-secondary);
+  line-height: 1.5;
+}

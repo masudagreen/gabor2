@@ -1,0 +1,141 @@
+/* Sprint 14 — NotificationPermissionPromptModal (components.md §9.5).
+ *
+ * Reuses the ConfirmModal scrim/card geometry (width clamp, radius, padding)
+ * but adds a bell icon next to the title and a 3-bullet body. Awaiting-OS-
+ * dialog state shows a circular spinner inside the primary button.
+ */
+
+.gq-perm-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 100;
+}
+
+.gq-perm-modal__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-overlay);
+  animation: gq-perm-fade var(--motion-base) ease-out;
+}
+
+@keyframes gq-perm-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gq-perm-modal__card {
+  position: relative;
+  width: min(360px, 90vw);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-3);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: gq-perm-pop var(--motion-base) ease-out;
+}
+
+@keyframes gq-perm-pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gq-perm-modal__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gq-perm-modal__icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.gq-perm-modal__body {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gq-perm-modal__body p {
+  margin: 0;
+  color: var(--fg-secondary);
+}
+
+.gq-perm-modal__list {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+
+.gq-perm-modal__list li {
+  list-style: disc;
+}
+
+.gq-perm-modal__actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+}
+
+.gq-perm-modal__actions > * {
+  flex: 1 1 0;
+}
+
+/* awaiting-os-dialog state: a small circular spinner inside the primary
+ * button. The Button itself is disabled and aria-busy is set on both
+ * buttons (see component). */
+.gq-perm-modal__btn-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gq-perm-modal__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: gq-perm-spin 800ms linear infinite;
+}
+
+@keyframes gq-perm-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-perm-modal__scrim,
+  .gq-perm-modal__card {
+    animation: none;
+  }
+  .gq-perm-modal__spinner {
+    animation: none;
+    /* Render a static disc so the user still sees a "busy" hint. */
+    border-top-color: currentColor;
+    opacity: 0.5;
+  }
+}

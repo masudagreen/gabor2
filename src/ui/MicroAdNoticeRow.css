@@ -1,0 +1,63 @@
+/* Sprint 16 — MicroAdNoticeRow */
+.gq-mad-notice {
+  width: 100%;
+  max-width: min(540px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.gq-mad-notice__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warning);
+  margin-top: 2px;
+}
+
+.gq-mad-notice__text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.gq-mad-notice__primary {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+/* When the caller passes an <h1> via `primary`, drop default
+ * browser margins so the row stays compact. */
+.gq-mad-notice__primary > h1,
+.gq-mad-notice__primary > h2 {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: inherit;
+  color: inherit;
+  outline: none;
+}
+.gq-mad-notice__primary > h1:focus-visible,
+.gq-mad-notice__primary > h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.gq-mad-notice__secondary {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-secondary);
+}

@@ -1,0 +1,231 @@
+/*
+ * Sprint 4 Completed (result summary) screen.
+ * See docs/design/sprints/sprint-4/screens.md and the three mockups for
+ * the canonical look. This stylesheet only covers the layout *shell*;
+ * the inner sections (ScoreHero, StatTile, ComparisonRow, NextDifficultyHint)
+ * each ship their own component CSS.
+ */
+
+.gq-completed {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  /* Sprint 4 当初は内部スクロールを意図していたが、親 .app-frame が
+   * min-height: 100dvh で伸縮するため内部 overflow にならず、
+   * overscroll-behavior: contain がホイールチェーンを止めて
+   * UI 上で 2 本指スクロールが効かなかった。Home / Onboarding と同じく
+   * body スクロールに任せる。 */
+}
+
+.gq-completed__stack {
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Header */
+.gq-completed__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.gq-completed__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-1);
+  /* §3.3: 240ms scale 0.8→1.0 + fade. Cleared by reduced-motion below. */
+  animation: gq-completed-icon-pop 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gq-completed__icon--aborted {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.gq-completed__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes gq-completed-icon-pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gq-completed__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--fg-primary);
+  text-align: center;
+}
+
+.gq-completed__title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.gq-completed__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+
+/* Stats grid */
+.gq-completed__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* Aborted-only notice */
+.gq-completed__notice {
+  background: var(--warning-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--fg-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  position: relative;
+  overflow: hidden;
+  min-height: 56px;
+}
+.gq-completed__notice::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--warning);
+}
+.gq-completed__notice-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--warning);
+}
+.gq-completed__notice-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gq-completed__first-msg {
+  margin: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+
+/* Actions */
+.gq-completed__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  position: relative;
+}
+
+.gq-completed__actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* Sprint 7: the previous "進捗を見る" disabled-coming styles were removed
+ * here when ProgressScreen shipped. The button now uses the standard
+ * Button component (variant="secondary"). */
+
+/* Sprint 9: the inline NewRecordBadge slot inside ScoreHero (single-record
+ * variant). Lives in the ScoreHero's badge slot which itself is
+ * absolute-positioned — see ScoreHero.css. We just constrain the width so
+ * the pill never extends across the score number on 360px viewports. */
+.gq-completed__hero-badge-group {
+  display: inline-block;
+  max-width: calc(50vw - var(--space-3));
+}
+
+/* Sprint 9: full-cleared StatTile (achieved variant). The value column
+ * shows a small accent ring + label "達成" + sub "全 N ラウンド / MM:SS"
+ * (per components.md §StatTile §fullCleared バリアント). */
+.gq-tile--fullclear-achieved {
+  /* Inherits .gq-tile layout. */
+}
+.gq-completed__fullclear-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.gq-completed__fullclear-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gq-completed__fullclear-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.gq-completed__fullclear-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gq-completed__fullclear-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  line-height: 1.2;
+}
+.gq-completed__fullclear-sub {
+  font-size: 11px;
+  color: var(--fg-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-completed__icon {
+    animation: none !important;
+  }
+}

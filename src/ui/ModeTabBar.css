@@ -1,0 +1,71 @@
+/* Sprint 12 — ModeTabBar (RecordsScreen mode tabs).
+ * screens.md §7.2 — 3 columns, equal width, top + bottom subtle border.
+ * Active tab gets accent-soft background + accent letter + 2px accent
+ * bottom border. Color-only is avoided: aria-selected is also flipped.
+ */
+
+.gq-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(420px, 100%);
+  margin: var(--space-3) auto 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.gq-mode-tab {
+  /* Reset button defaults */
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--fg-secondary);
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 60px;
+  padding: var(--space-2) var(--space-3);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 2px solid transparent;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+.gq-mode-tab:last-child { border-right: 0; }
+
+.gq-mode-tab__letter {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.gq-mode-tab__sub {
+  font-size: 11px;
+  line-height: 1.2;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.gq-mode-tab:hover:not(.gq-mode-tab--active) {
+  color: var(--fg-primary);
+  background: color-mix(in srgb, var(--bg-surface), var(--fg-primary) 4%);
+}
+
+.gq-mode-tab--active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+}
+
+.gq-mode-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-mode-tab { transition: none; }
+}

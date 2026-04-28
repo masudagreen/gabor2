@@ -1,0 +1,94 @@
+/* Sprint 15 — AdTimerStatusCard.
+ *
+ * Read-only card that surfaces the ad timer's current state. Used by the
+ * SettingsScreen Section G "開発者向け表示" only (opt-in via ?dev=1 or
+ * localStorage gq:dev=1).
+ *
+ * Tokens only — no new colours, no dependence on red/danger. Pill ON state
+ * uses --accent / --accent-soft (per screens.md §6.4.1).
+ */
+
+.gq-adts {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border: 1px solid var(--border-subtle);
+}
+
+.gq-adts__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.gq-adts__row--top {
+  align-items: baseline;
+}
+
+.gq-adts__label {
+  color: var(--fg-secondary);
+}
+
+.gq-adts__value {
+  color: var(--fg-primary);
+  font-weight: 500;
+}
+
+.gq-adts__value--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+
+.gq-adts__divider {
+  margin: 0 var(--space-1);
+  color: var(--fg-secondary);
+}
+
+.gq-adts__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gq-adts__pill-shape {
+  /* Slightly smaller than the text so the circle reads as decorative. */
+  font-size: 11px;
+  line-height: 1;
+}
+
+.gq-adts__pill-text {
+  /* keep both shape and text on the same baseline */
+  line-height: 1.2;
+}
+
+.gq-adts__pill--off {
+  background: var(--bg-surface-2);
+  color: var(--fg-secondary);
+}
+
+.gq-adts__pill--on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-adts,
+  .gq-adts * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

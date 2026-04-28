@@ -1,0 +1,57 @@
+/*
+ * EmptyState — Sprint 7 generic empty-state card.
+ *
+ * Layout: centred column with a circular accent halo, title, description,
+ * and a Primary CTA.
+ */
+
+.gq-empty {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.gq-empty__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-circle);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-empty__icon svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.gq-empty__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  line-height: 1.35;
+}
+
+.gq-empty__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fg-secondary);
+  max-width: 28em;
+  white-space: pre-line;
+}
+
+.gq-empty__cta {
+  margin-top: var(--space-2);
+  min-width: min(280px, 100%);
+}

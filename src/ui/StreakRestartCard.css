@@ -1,0 +1,66 @@
+/* StreakRestartCard — components.md §StreakRestartCard (Sprint 8).
+ *
+ * Shape mirrors DisclaimerCard / Banner so the user reads it as a
+ * neutral notice. --info-soft background, 4px --info left bar, no
+ * border. The wording carries the meaning; the visual is deliberately
+ * understated.
+ */
+
+.gq-restart {
+  position: relative;
+  background: var(--info-soft);
+  border-radius: var(--radius-md);
+  /* +4px left padding to clear the bar */
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 4px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.gq-restart::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--info);
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.gq-restart__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gq-restart__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--info);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-restart__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gq-restart__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.gq-restart__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fg-primary);
+  margin: 0;
+}

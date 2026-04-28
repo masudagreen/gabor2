@@ -1,0 +1,88 @@
+/*
+ * HomeNavTile — 96px-tall icon+label tile that lives under the Home screen
+ * in a 3-column grid (mode / progress / settings).
+ *
+ * disabled-coming convention (components.md):
+ *   - aria-disabled="true" (NOT the HTML disabled attribute)
+ *   - tabindex stays 0 (focusable)
+ *   - opacity: 0.5 + cursor: not-allowed
+ *   - explicitly NO pointer-events: none — JS handler does the blocking
+ *   - the :hover / :focus-visible visual treatment still fires so the
+ *     tile is "alive" under the keyboard
+ *
+ * 360px clamp:
+ *   The label / sub fonts shrink one tier and padding tightens, but the
+ *   3-column grid stays 3-column (no 1-column fallback) per the design
+ *   spec ("狭幅では 1 列フォールバックさせず、3 列固定").
+ */
+
+.gq-nav-tile {
+  background: var(--bg-surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  height: 96px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--fg-primary);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--motion-fast);
+  /* min-width: 0 so the tile can shrink inside the grid track on
+   * 360px-wide layouts without overflowing. */
+  min-width: 0;
+}
+
+.gq-nav-tile:active:not([aria-disabled='true']) {
+  transform: scale(0.98);
+}
+
+.gq-nav-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.gq-nav-tile__icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  color: var(--fg-secondary);
+}
+.gq-nav-tile__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gq-nav-tile__label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.gq-nav-tile__sub {
+  font-size: 11px;
+  color: var(--fg-disabled);
+  line-height: 1;
+}
+
+/* disabled-coming visual: dimmed but still focus-visible. NO pointer-events
+ * change — onClick/onKeyDown stop the activation. */
+.gq-nav-tile[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+  .gq-nav-tile {
+    padding: var(--space-2);
+  }
+  .gq-nav-tile__label {
+    font-size: 12px;
+  }
+  .gq-nav-tile__sub {
+    font-size: 10px;
+  }
+}

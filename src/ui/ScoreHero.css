@@ -1,0 +1,37 @@
+/* ScoreHero — components.md §ScoreHero (Sprint 4). */
+
+.gq-score-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  position: relative;
+  min-height: 128px;
+}
+
+.gq-score-hero__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  letter-spacing: 0.02em;
+}
+
+.gq-score-hero__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.gq-score-hero__badge-slot {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}

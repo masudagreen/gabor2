@@ -1,0 +1,35 @@
+.gq-grid-region {
+  margin: var(--space-3) var(--space-3) var(--space-3);
+  padding: var(--space-3);
+  background: var(--bg-gabor-field);
+  border-top: 1px solid var(--gabor-field-border);
+  border-bottom: 1px solid var(--gabor-field-border);
+  border-radius: var(--radius-md);
+  flex: 1;
+  /* Keep the inner grid centred when there's slack height (tablet portrait). */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gq-grid {
+  display: grid;
+  /* minmax(0, 1fr) prevents the canvas's intrinsic min-content from forcing
+   * the grid wider than its container. Required for narrow viewports. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  transition: opacity var(--motion-base);
+}
+
+.gq-grid--disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* The role="row"/role="gridcell" wrappers exist purely for the ARIA grid
+ * pattern. They must not impose any layout. */
+.gq-grid__row,
+.gq-grid__cell {
+  display: contents;
+}

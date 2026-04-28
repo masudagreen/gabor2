@@ -1,0 +1,29 @@
+.gq-step-indicator {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gq-step-indicator__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  background: var(--border-subtle);
+  transition:
+    width var(--motion-base),
+    background-color var(--motion-base),
+    border-radius var(--motion-base);
+}
+
+.gq-step-indicator__dot--past {
+  background: var(--accent-soft);
+}
+
+.gq-step-indicator__dot--current {
+  width: 24px;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}

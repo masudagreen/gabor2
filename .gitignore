@@ -1,0 +1,39 @@
+# Dependencies / build output
+node_modules
+dist
+dist-ssr
+.vite
+*.tsbuildinfo
+
+# OS
+.DS_Store
+
+# Local env
+*.local
+.env*
+!.env.example
+
+# Evaluator / Playwright artifacts（ローカルでは見るが git 管理しない）
+.eval-shots/
+.playwright-mcp/
+
+# 過去 Evaluator がルートに直書きした PNG への保険
+/eval-*.png
+/sprint*-*.png
+/sp[0-9]*-*.png
+/home-*.png
+/training-*.png
+/completed-*.png
+/badges-*.png
+/cel-*.png
+/entry-*.png
+/multi-*.png
+/progress-*.png
+/records-*.png
+/milestone-*.png
+
+# 開発時の成果物（ローカルで参照するが git 管理しない）
+docs/evaluations/
+docs/sprints/sprint-*-self-review.md
+docs/design/sprints/
+.vercel

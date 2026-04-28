@@ -1,0 +1,75 @@
+.gq-onb-slide {
+  width: 100%;
+  max-width: min(420px, 100%);
+  margin: 0 auto;
+  padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-5)
+    var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: stretch;
+  text-align: center;
+  background: var(--bg-app);
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.gq-onb-slide__step {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-secondary);
+  letter-spacing: 0.04em;
+}
+
+.gq-onb-slide__media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 200px;
+}
+
+.gq-onb-slide__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+
+.gq-onb-slide__title:focus {
+  outline: none;
+}
+
+/* When the user uses keyboard / Tab to focus the heading explicitly
+   (rare, since we move focus programmatically with preventScroll), make
+   the focus ring visible. */
+.gq-onb-slide__title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.gq-onb-slide__body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--fg-primary);
+}
+
+.gq-onb-slide__body strong {
+  font-weight: 600;
+}
+
+.gq-onb-slide__extra {
+  width: 100%;
+}
+
+@media (max-width: 360px) {
+  .gq-onb-slide {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    gap: var(--space-4);
+  }
+}

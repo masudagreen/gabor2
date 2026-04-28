@@ -1,0 +1,20 @@
+.gq-progress {
+  height: 3px;
+  width: 100%;
+  background: var(--bg-surface-2);
+  overflow: hidden;
+}
+
+.gq-progress__bar {
+  height: 100%;
+  background: var(--accent);
+  transition: background-color var(--motion-base);
+}
+
+.gq-progress--warning .gq-progress__bar {
+  background: var(--warning);
+}
+
+.gq-progress--danger .gq-progress__bar {
+  background: var(--danger);
+}

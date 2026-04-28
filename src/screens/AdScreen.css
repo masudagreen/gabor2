@@ -1,0 +1,227 @@
+/* Sprint 16 — AdScreen
+ * Full-screen 6-state ad-experience layout. Replaces sprint-15
+ * AdPlaceholderScreen entirely (sprint-16 screens.md §3 / §5). */
+
+.gq-ad {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-app);
+  padding: calc(env(safe-area-inset-top, 0px) + var(--space-5))
+           var(--space-4)
+           calc(env(safe-area-inset-bottom, 0px) + var(--space-5));
+  gap: var(--space-5);
+  overflow: hidden;
+  overflow-x: hidden;
+  /* Defensive — the dummy ad gradient size 200% can occasionally bleed
+   * 1-2px outside the slot's rounded corners during animation. */
+  box-sizing: border-box;
+}
+
+/* Top region (notice / heading) and bottom action region get a fixed
+ * minimum height during playing so the layout doesn't jump when the
+ * notice disappears. */
+.gq-ad__top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.gq-ad__h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--fg-primary);
+  outline: none;
+}
+.gq-ad__h1:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.gq-ad__h1--vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ad slot */
+.gq-ad__slot {
+  width: 100%;
+  max-width: 360px;
+  height: min(60vh, 480px);
+  min-height: 300px;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.gq-ad__slot--dashed {
+  border: 1px dashed var(--border-strong);
+}
+.gq-ad__slot--solid {
+  border: 1px solid var(--border-subtle);
+}
+
+.gq-ad__slot-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.gq-ad__slot-inner--placeholder {
+  color: var(--fg-secondary);
+}
+.gq-ad__slot-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+.gq-ad__slot-label {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--fg-secondary);
+  text-transform: none;
+}
+
+.gq-ad__slot-large-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gq-ad__slot-large-icon--success {
+  color: var(--success);
+  /* sprint-16 §5.6: 200ms scale 0.8 → 1.0 fade-in. */
+  animation: gq-ad-completed-pop var(--motion-base) cubic-bezier(0.2, 0, 0, 1) both;
+}
+.gq-ad__slot-large-icon--warning {
+  color: var(--warning);
+}
+
+@keyframes gq-ad-completed-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gq-ad__slot-message {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+
+/* dummy ad (playing) */
+.gq-ad__dummy {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--fg-secondary);
+  animation: gq-ad-dummy-shimmer 6s ease-in-out infinite;
+}
+.gq-ad__dummy-h {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.gq-ad__dummy-sub {
+  font-size: 12px;
+}
+
+@keyframes gq-ad-dummy-shimmer {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+/* progress + action regions */
+.gq-ad__progress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-ad__action {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.gq-ad__action > .gq-btn {
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.gq-ad__sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* desktop padding bump (1280+) — slot stays capped at 360 wide (sprint-15
+ * §10.3 inherited regulation, sprint-16 §3.4) */
+@media (min-width: 1280px) {
+  .gq-ad {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+}
+
+/* reduced-motion: kill all transient animations except the AdProgress
+ * stepwise update (handled inside its own component CSS). */
+@media (prefers-reduced-motion: reduce) {
+  .gq-ad__slot-large-icon--success,
+  .gq-ad__dummy {
+    animation: none;
+  }
+  .gq-ad__dummy {
+    background: var(--bg-surface-2) !important;
+  }
+}

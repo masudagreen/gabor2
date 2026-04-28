@@ -1,0 +1,48 @@
+/* RecordsScreen — sprint-9/screens.md §3. */
+
+.gq-records {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gq-records__body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+}
+
+.gq-records__banner {
+  width: 100%;
+  max-width: 420px;
+  margin: var(--space-3) auto 0;
+}
+
+.gq-records__stack {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.gq-records__heading {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  margin: var(--space-5) 0 var(--space-1);
+  line-height: 1.35;
+}
+
+.gq-records__footer {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-align: center;
+  margin: var(--space-5) 0 0;
+  padding: 0 var(--space-2);
+  line-height: 1.5;
+}

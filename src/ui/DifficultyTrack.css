@@ -1,0 +1,53 @@
+/* DifficultyTrack — 5-dot indicator. components.md §DifficultyTrack. */
+
+.gq-track {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* --- size variants --- */
+.gq-track--standard {
+  gap: 4px;
+}
+.gq-track--standard .gq-track__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.gq-track--compact {
+  gap: 3px;
+}
+.gq-track--compact .gq-track__dot {
+  width: 4px;
+  height: 4px;
+}
+
+.gq-track__dot {
+  border-radius: 50%;
+  background: var(--border-subtle);
+  display: inline-block;
+}
+
+/* --- tone variants for the "on" dots --- */
+.gq-track--info .gq-track__dot--on {
+  background: var(--info);
+}
+.gq-track--success .gq-track__dot--on {
+  background: var(--success);
+}
+.gq-track--warning .gq-track__dot--on {
+  background: var(--warning);
+}
+
+/*
+ * When the track sits on a tinted (selected info) background, "off" dots
+ * need to read against it rather than against --bg-surface. We deepen them
+ * to roughly the original "off" contrast ratio.
+ */
+.gq-track--tinted .gq-track__dot {
+  background: rgba(14, 17, 23, 0.35);
+}
+.gq-track--tinted.gq-track--info .gq-track__dot--on {
+  background: var(--fg-on-accent);
+}

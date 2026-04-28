@@ -1,0 +1,70 @@
+.gq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+  transition:
+    background-color var(--motion-base),
+    color var(--motion-base);
+}
+
+/* Sprint 2: compact variant used by SessionHeader so the DifficultyBadge fits. */
+.gq-chip--sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.gq-chip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gq-chip__icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.gq-chip__body {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gq-chip .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.gq-chip--neutral {
+  background: var(--bg-surface-2);
+  color: var(--fg-primary);
+}
+
+.gq-chip--accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gq-chip--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.gq-chip--success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.gq-chip--info {
+  background: var(--info-soft);
+  color: var(--info);
+}

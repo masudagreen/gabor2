@@ -1,0 +1,106 @@
+/*
+ * HomeMicroStat — small two-row stat tile.
+ *
+ * Per components.md §HomeMicroStat (post-M4): two-row layout, height 72px,
+ * short label up top with a 14px icon, mono number bottom. Wraps inside a
+ * 2-col grid on the Home screen (see HomeScreen.css).
+ *
+ * Layout choice notes:
+ *   - flex-direction column + justify-content center keeps both rows
+ *     vertically centered when one row is shorter than the other.
+ *   - min-width: 0 on the container plus white-space: nowrap +
+ *     text-overflow: ellipsis on the label keeps the cell from blowing
+ *     out the grid at 360px (although our chosen short labels "ベスト"
+ *     / "累計" never need to ellipse in practice).
+ */
+
+.gq-micro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 72px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  gap: 4px;
+  min-width: 0;
+}
+
+.gq-micro__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-secondary);
+  font-size: 12px;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.gq-micro__icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.gq-micro__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gq-micro__head-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gq-micro__val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gq-micro__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  line-height: 1;
+}
+
+.gq-micro__num--empty {
+  color: var(--fg-secondary);
+  font-weight: 500;
+}
+
+.gq-micro__unit {
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+
+/* Sprint 7: when active (i.e. clickable), the stat surface becomes a
+ * button. Same look-and-feel as the read-only variant, plus tap feedback
+ * and a focus ring per system.md §4.3. */
+.gq-micro--button {
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  transition: transform var(--motion-fast);
+}
+
+.gq-micro--button:active {
+  transform: scale(0.98);
+}
+
+.gq-micro--button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-micro--button {
+    transition: none !important;
+  }
+}

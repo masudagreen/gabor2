@@ -1,0 +1,49 @@
+/* Sprint 16 — AdProgressTrack
+ * 30-second elapsed bar + countdown label.
+ * sprint-16 screens.md §8.2 / §5.5.
+ */
+.gq-ad-progress {
+  width: 100%;
+  max-width: min(540px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+}
+
+.gq-ad-progress__bar {
+  flex: 1 1 auto;
+  height: 6px;
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.gq-ad-progress__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  transition: width 1s linear;
+  /* Bound the fill width to the parent — defensive against transient
+   * pct values that exceed 100 due to a rounding race. */
+  max-width: 100%;
+}
+
+.gq-ad-progress__label {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Reduced-motion: kill the smooth fill animation. The bar updates
+ * stepwise on every progress event (~1 Hz). Other progress UIs in the
+ * app also follow this rule (see ProgressBar.css). */
+@media (prefers-reduced-motion: reduce) {
+  .gq-ad-progress__fill {
+    transition: none;
+  }
+}

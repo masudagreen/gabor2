@@ -1,0 +1,163 @@
+/*
+ * BadgeCard — components.md §BadgeCard.
+ *
+ * One badge in the BadgesScreen grid. Two variants (unlocked / locked) with
+ * three rarities (common / rare / legendary) only expressed for unlocked.
+ *
+ * Sizing:
+ *  - background: --bg-surface-2, radius --radius-md, padding --space-3.
+ *  - min-height 132px so the 2-row sub still has room.
+ *  - icon ring: 48px circle (--accent-soft for unlocked, --bg-surface for
+ *    locked). Inner SVG is 24px.
+ *
+ * Rarity for unlocked:
+ *  - common:    inset ring 2px --accent-soft, no corner label.
+ *  - rare:      inset ring 3px --accent-soft, "rare" corner label.
+ *  - legendary: inset ring 3px --accent-soft, "legendary" corner label,
+ *               radial gradient inside the ring.
+ *
+ * No animation (system.md §0 "動きは最小限・短く"). Pointer-events: none for
+ * the ring's inner glyph so SR can't accidentally focus it.
+ */
+
+.gq-badge-card {
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  min-height: 132px;
+  min-width: 0;
+}
+
+/* --- Icon ring --- */
+.gq-badge-card__ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gq-badge-card__ring-glyph {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gq-badge-card__ring-glyph svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+/* --- Unlocked variants --- */
+.gq-badge-card--unlocked .gq-badge-card__ring {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent-soft);
+}
+
+.gq-badge-card--unlocked.gq-badge-card--rare .gq-badge-card__ring,
+.gq-badge-card--unlocked.gq-badge-card--legendary .gq-badge-card__ring {
+  box-shadow: inset 0 0 0 3px var(--accent-soft);
+}
+
+.gq-badge-card--unlocked.gq-badge-card--legendary .gq-badge-card__ring {
+  background: radial-gradient(
+    circle,
+    var(--accent-soft) 30%,
+    var(--bg-surface-2) 100%
+  );
+}
+
+/* Rarity corner label (rare / legendary only). Anchored to the upper-right
+ * edge of the .gq-badge-card so it doesn't overlap the ring icon. */
+.gq-badge-card__rarity-corner {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--bg-surface);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* --- Locked variant --- */
+.gq-badge-card--locked .gq-badge-card__ring {
+  background: var(--bg-surface);
+  color: var(--fg-disabled);
+  box-shadow: inset 0 0 0 2px var(--bg-surface);
+}
+
+/* --- Title --- */
+.gq-badge-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  /* clamp to 2 lines to prevent long titles from blowing out the grid. */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Allow the browser to break long Japanese strings inside the card; the
+   * previous keep-all caused 2-row hints to overflow into the next column
+   * because Japanese has no spaces to break on. */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gq-badge-card--unlocked .gq-badge-card__title {
+  color: var(--fg-primary);
+}
+
+.gq-badge-card--locked .gq-badge-card__title {
+  color: var(--fg-secondary);
+}
+
+/* --- Sub line --- */
+.gq-badge-card__sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--fg-secondary);
+  /* Force the sub block to honour the card's grid column width even when
+   * the parent flex column would otherwise let an unbroken Japanese string
+   * grow past the card edge (Sprint 10 hint texts are CJK and have no
+   * inter-word whitespace). */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gq-badge-card__sub--date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

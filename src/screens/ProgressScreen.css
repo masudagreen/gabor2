@@ -1,0 +1,52 @@
+/*
+ * ProgressScreen — vertical stack of cards.
+ *
+ * Layout: BackHeader at the top (full-width, flush with --bg-app), then a
+ * centred stack with horizontal padding. The stack holds the StatBigTile
+ * row, the heatmap / calendar / trend cards (or the EmptyState), and the
+ * medical disclaimer footer.
+ *
+ * NOTE: Class prefix is `gq-pscreen` (not `gq-progress`) to avoid name
+ * collision with the global ProgressBar component (`src/ui/ProgressBar.css`),
+ * which already owns `.gq-progress { height: 3px; overflow: hidden; ... }`
+ * for the 3px progress strip used during training.
+ */
+
+.gq-pscreen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* The BackHeader handles its own safe-area-inset-top, so the body just
+   * needs to know about the bottom inset. */
+  min-height: 100%;
+}
+
+.gq-pscreen__stack {
+  width: min(420px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--space-4)
+    calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gq-pscreen__banner {
+  /* The Banner component carries its own internal padding; we just sit it
+   * at the top of the stack. */
+}
+
+.gq-pscreen__header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.gq-pscreen__footer {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--fg-secondary);
+  line-height: 1.5;
+}

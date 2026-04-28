@@ -1,0 +1,60 @@
+/* ComparisonRow — components.md §ComparisonRow (Sprint 4). */
+
+.gq-compare {
+  background: var(--bg-surface-2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gq-compare__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gq-compare__delta-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.gq-compare__arrow {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gq-compare__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gq-compare--up .gq-compare__delta-num,
+.gq-compare--up .gq-compare__arrow {
+  color: var(--success);
+}
+
+.gq-compare--down .gq-compare__delta-num,
+.gq-compare--down .gq-compare__arrow {
+  color: var(--warning);
+}
+
+.gq-compare--same .gq-compare__delta-num,
+.gq-compare--same .gq-compare__arrow {
+  color: var(--fg-secondary);
+}
+
+.gq-compare__ref {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

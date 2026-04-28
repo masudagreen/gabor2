@@ -1,0 +1,155 @@
+/*
+ * Sprint 11 — MiniContentCard (Completed-screen inline mini content).
+ *
+ * Sits in the Completed vertical stack between BadgeUnlockToast and the
+ * action group. Layered colour band on the left (4px) follows the
+ * DifficultyChangeToast / NextDifficultyHint regulations (system.md
+ * §components / colour bands).
+ *
+ * Categories:
+ *   - knowledge / history → info family
+ *   - quote               → accent family
+ *   - story               → accent-strong family (visually distinguished
+ *                            by the right-side "Ch N / TOTAL" pill)
+ */
+
+.gq-mcc {
+  background: var(--info-soft);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 80px;
+  user-select: text;
+  -webkit-user-select: text;
+  /* Default: no entrance animation; the surrounding screen handles
+     orchestration. The "delayed" variant adds a 240ms fade-in below. */
+}
+
+.gq-mcc--knowledge,
+.gq-mcc--history {
+  background: var(--info-soft);
+  border-left-color: var(--info);
+}
+
+.gq-mcc--quote {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+.gq-mcc--story {
+  background: var(--accent-soft);
+  border-left-color: var(--accent-strong);
+}
+
+.gq-mcc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 24px;
+}
+
+.gq-mcc__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--info);
+  white-space: nowrap;
+}
+.gq-mcc--quote .gq-mcc__pill {
+  color: var(--accent);
+}
+.gq-mcc--story .gq-mcc__pill {
+  color: var(--accent-strong);
+}
+.gq-mcc--history .gq-mcc__pill {
+  color: var(--info);
+}
+
+.gq-mcc__pill-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.gq-mcc__chpill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-2);
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+
+.gq-mcc__story-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-primary);
+  line-height: 1.4;
+}
+
+.gq-mcc__body {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--fg-primary);
+  /* Cap the body at 4 lines on default font sizes; on enlarged text
+     (system zoom) we let it grow vertically (screens.md §8.3). */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gq-mcc__body--quote {
+  font-style: italic;
+}
+
+.gq-mcc__source {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-align: right;
+}
+
+.gq-mcc__story-end {
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-align: right;
+  margin-top: var(--space-1, 4px);
+}
+
+/* §6.7: Story Ch1/Ch6 fade-in 240ms behind the rest of the inline stack. */
+.gq-mcc--delayed {
+  animation: gq-mcc-delayed 480ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes gq-mcc-delayed {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-mcc,
+  .gq-mcc--delayed {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.gq-mcc--no-motion {
+  animation: none !important;
+  transition: none !important;
+}

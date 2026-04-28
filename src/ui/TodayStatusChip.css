@@ -1,0 +1,75 @@
+/*
+ * TodayStatusChip — pill badge that conveys "today: done" or "today: not yet".
+ * Mirrors components.md §TodayStatusChip and the home-active / home-completed
+ * mockups (height 32px, --radius-pill, icon + label, color + shape together).
+ *
+ * The completed variant has an optional one-shot entrance animation that
+ * Generator wires up only when the user has just returned from a successful
+ * Completed screen — see HomeScreen `animateIn` prop. prefers-reduced-motion
+ * is handled at two levels: globally (global.css) and explicitly here (so
+ * we're robust against future restructuring of the global rule).
+ */
+
+.gq-today-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  /* min-width:0 lets the chip shrink inside narrow flex parents without text
+   * pushing siblings (e.g. the hero header layout). */
+  min-width: 0;
+}
+
+.gq-today-chip__icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+.gq-today-chip__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gq-today-chip__text {
+  white-space: nowrap;
+}
+
+.gq-today-chip--completed {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.gq-today-chip--pending {
+  background: var(--bg-surface-2);
+  color: var(--fg-secondary);
+}
+
+/* One-shot entrance for "completed" only — see screens.md §6.3. The animation
+ * is short (--motion-base) and small (0.92 → 1.0) per system.md §5.5 演出の
+ * 上限. We don't loop it. */
+@keyframes gq-today-chip-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gq-today-chip--animate-in.gq-today-chip--completed {
+  animation: gq-today-chip-in var(--motion-base) ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gq-today-chip--animate-in.gq-today-chip--completed {
+    animation: none !important;
+  }
+}

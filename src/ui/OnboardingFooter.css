@@ -1,0 +1,47 @@
+.gq-onb-footer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: var(--bg-app);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-4) var(--space-5)
+    max(var(--space-5), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.gq-onb-footer__row {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.gq-onb-footer__icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+/* Last-step CTA: keep it visually substantial (≥200px). On 360px wide
+   viewports we relax to 160px so the layout doesn't collide with the
+   left ghost button. */
+.gq-onb-footer__cta {
+  min-width: 200px;
+}
+
+@media (max-width: 360px) {
+  .gq-onb-footer {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  .gq-onb-footer__cta {
+    min-width: 160px;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
